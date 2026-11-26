@@ -1,0 +1,16 @@
+{
+  "name": "lab3_valentina_a",
+  "version": "1.0.0",
+  "description": "Lab 3: course management web app on Express.js and EJS",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "author": "Valentina A",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0"
+  }
+}

@@ -1,0 +1,30 @@
+<%- include('../partials/header') %>
+
+<p><a href="/courses" class="back-link">&larr; К списку курсов</a></p>
+
+<div class="card">
+    <h1><%= course.title %></h1>
+
+    <dl class="details">
+        <dt>Преподаватель</dt>
+        <dd><%= course.teacher %></dd>
+
+        <dt>Количество кредитов</dt>
+        <dd><%= course.credits %></dd>
+
+        <dt>Семестр</dt>
+        <dd><%= course.semester %></dd>
+
+        <dt>Описание</dt>
+        <dd><%= course.description %></dd>
+    </dl>
+
+    <div class="actions">
+        <a href="/courses/<%= course.id %>/edit" class="btn btn-edit">Редактировать</a>
+        <form action="/courses/<%= course.id %>/delete" method="POST" onsubmit="return confirm('Удалить этот курс?')">
+            <button type="submit" class="btn btn-delete">Удалить</button>
+        </form>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>
