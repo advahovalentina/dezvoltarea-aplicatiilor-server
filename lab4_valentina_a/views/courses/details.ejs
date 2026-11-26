@@ -1,0 +1,38 @@
+<%- include('../partials/header') %>
+
+<p><a href="/courses" class="back-link">&larr; К списку курсов</a></p>
+
+<div class="card">
+    <h1><%= course.title %></h1>
+
+    <dl class="details">
+        <dt>Количество кредитов</dt>
+        <dd><%= course.credits %></dd>
+
+        <dt>Семестр</dt>
+        <dd><%= course.semester %></dd>
+
+        <dt>Описание</dt>
+        <dd><%= course.description %></dd>
+
+        <% if (course.teacher) { %>
+            <dt>Преподаватель</dt>
+            <dd><a href="/teachers/<%= course.teacher.id %>"><%= course.teacher.name %></a></dd>
+
+            <dt>Email преподавателя</dt>
+            <dd><%= course.teacher.email %></dd>
+
+            <dt>Кафедра</dt>
+            <dd><%= course.teacher.department %></dd>
+        <% } %>
+    </dl>
+
+    <div class="actions">
+        <a href="/courses/<%= course.id %>/edit" class="btn btn-edit">Редактировать</a>
+        <form action="/courses/<%= course.id %>/delete" method="POST" onsubmit="return confirm('Вы действительно хотите удалить этот курс?')">
+            <button type="submit" class="btn btn-delete">Удалить</button>
+        </form>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

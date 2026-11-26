@@ -1,0 +1,69 @@
+<%- include('../partials/header') %>
+
+<p><a href="/teachers" class="back-link">&larr; К списку преподавателей</a></p>
+
+<% if (locals.error) { %>
+    <div class="errors">
+        <ul>
+            <li><%= error %></li>
+        </ul>
+    </div>
+<% } %>
+
+<div class="card">
+    <h1><%= teacher.name %></h1>
+
+    <dl class="details">
+        <dt>Email</dt>
+        <dd><%= teacher.email %></dd>
+
+        <dt>Кафедра</dt>
+        <dd><%= teacher.department %></dd>
+
+        <dt>Учёная степень</dt>
+        <dd><%= teacher.academicDegree %></dd>
+
+        <dt>Количество курсов</dt>
+        <dd><%= teacher.courses.length %></dd>
+    </dl>
+
+    <div class="actions">
+        <a href="/teachers/<%= teacher.id %>/edit" class="btn btn-edit">Редактировать</a>
+        <form action="/teachers/<%= teacher.id %>/delete" method="POST" onsubmit="return confirm('Вы действительно хотите удалить этого преподавателя?')">
+            <button type="submit" class="btn btn-delete">Удалить</button>
+        </form>
+    </div>
+</div>
+
+<h2>Курсы преподавателя</h2>
+
+<% if (teacher.courses.length === 0) { %>
+    <p class="empty">У преподавателя пока нет курсов</p>
+<% } else { %>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Название</th>
+                    <th>Кредиты</th>
+                    <th>Семестр</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% teacher.courses.forEach(course => { %>
+                    <tr>
+                        <td><%= course.title %></td>
+                        <td><%= course.credits %></td>
+                        <td><%= course.semester %></td>
+                        <td class="actions">
+                            <a href="/courses/<%= course.id %>" class="btn btn-view">Просмотр</a>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+<% } %>
+
+<%- include('../partials/footer') %>

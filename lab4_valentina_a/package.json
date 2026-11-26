@@ -1,0 +1,21 @@
+{
+  "name": "lab4_valentina_a",
+  "version": "1.0.0",
+  "description": "Lab 4: CRUD application with PostgreSQL and Sequelize",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "seed": "node seed.js"
+  },
+  "author": "Valentina A",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "pg": "^8.13.0",
+    "pg-hstore": "^2.3.4",
+    "sequelize": "^6.37.5"
+  }
+}
