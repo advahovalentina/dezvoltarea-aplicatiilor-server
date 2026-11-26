@@ -5,7 +5,7 @@ const PORT = 3000;
 // Данные студента
 const student = {
     name: 'Valentina A',
-    group: 'ВАША_ГРУППА',
+    group: 'IAFR2302',
     speciality: 'Applied Informatics'
 };
 
