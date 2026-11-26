@@ -1,0 +1,30 @@
+<%- include('../partials/header') %>
+<p><a class="back-link" href="/teachers">← К списку преподавателей</a></p>
+<% if (error) { %><div class="error-box"><%= error %></div><% } %>
+<div class="card">
+    <h1><%= teacher.name %></h1>
+    <dl class="details">
+        <dt>Email</dt><dd><%= teacher.email %></dd>
+        <dt>Кафедра</dt><dd><%= teacher.department %></dd>
+        <dt>Учёная степень</dt><dd><%= teacher.academicDegree %></dd>
+        <dt>Курсы</dt>
+        <dd>
+            <% if (teacher.courses && teacher.courses.length) { %>
+                <ul>
+                    <% teacher.courses.forEach(function (c) { %>
+                        <li><a href="/courses/<%= c.id %>"><%= c.title %></a></li>
+                    <% }); %>
+                </ul>
+            <% } else { %>Курсов нет<% } %>
+        </dd>
+    </dl>
+    <% if (currentUser && currentUser.role === 'admin') { %>
+    <div class="actions">
+        <a href="/teachers/<%= teacher.id %>/edit" class="btn btn-edit">Редактировать</a>
+        <form method="POST" action="/teachers/<%= teacher.id %>/delete" onsubmit="return confirm('Удалить преподавателя?');">
+            <button type="submit" class="btn btn-delete">Удалить</button>
+        </form>
+    </div>
+    <% } %>
+</div>
+<%- include('../partials/footer') %>

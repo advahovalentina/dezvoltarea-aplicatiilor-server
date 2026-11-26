@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<h1>Профиль</h1>
+<div class="card">
+    <dl class="details">
+        <dt>Имя</dt><dd><%= profile.name %></dd>
+        <dt>Email</dt><dd><%= profile.email %></dd>
+        <dt>Роль</dt><dd><%= profile.role %></dd>
+        <dt>Дата регистрации</dt><dd><%= profile.createdAt.toLocaleString('ru-RU') %></dd>
+        <dt>Последний вход</dt><dd><%= profile.lastLogin ? profile.lastLogin.toLocaleString('ru-RU') : '—' %></dd>
+    </dl>
+</div>
+<%- include('partials/footer') %>

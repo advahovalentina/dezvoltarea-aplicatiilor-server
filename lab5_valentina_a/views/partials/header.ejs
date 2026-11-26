@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="/courses">Учебные курсы</a>
+        <nav class="nav">
+            <a href="/courses">Курсы</a>
+            <a href="/teachers">Преподаватели</a>
+            <% if (currentUser) { %>
+                <a href="/statistics">Статистика</a>
+                <% if (currentUser.role === 'admin') { %>
+                    <a href="/courses/new">Добавить курс</a>
+                    <a href="/teachers/new">Добавить преподавателя</a>
+                <% } %>
+                <span class="user-name"><%= currentUser.name %></span>
+                <a href="/profile">Профиль</a>
+                <form method="POST" action="/logout">
+                    <button type="submit" class="link-btn">Выход</button>
+                </form>
+            <% } else { %>
+                <a href="/login">Вход</a>
+                <a href="/register">Регистрация</a>
+            <% } %>
+        </nav>
+    </div>
+</header>
+
+<aside id="notifications-panel" hidden>
+    <h3>Уведомления</h3>
+    <div id="notifications"></div>
+</aside>
+
+<main class="container">
+<% if (flash) { %>
+    <div class="flash flash-<%= flash.type %>"><%= flash.message %></div>
+<% } %>

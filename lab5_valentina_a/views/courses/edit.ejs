@@ -1,0 +1,5 @@
+<%- include('../partials/header') %>
+<h1>Редактирование курса</h1>
+<%- include('../partials/errors') %>
+<%- include('_form', { action: '/courses/' + course.id + '/edit', cancel: '/courses/' + course.id }) %>
+<%- include('../partials/footer') %>

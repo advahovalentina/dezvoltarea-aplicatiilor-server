@@ -1,0 +1,59 @@
+<%- include('../partials/header') %>
+<div class="page-head">
+    <h1>Курсы</h1>
+    <% if (currentUser && currentUser.role === 'admin') { %>
+        <a href="/courses/new" class="btn btn-primary">Добавить курс</a>
+    <% } %>
+</div>
+
+<form method="GET" action="/courses" class="filter-form">
+    <input type="text" name="search" placeholder="Поиск по названию" value="<%= search %>">
+    <select name="teacherId">
+        <option value="">Все преподаватели</option>
+        <% teachers.forEach(function (t) { %>
+            <option value="<%= t.id %>" <%= String(teacherId) === String(t.id) ? 'selected' : '' %>><%= t.name %></option>
+        <% }); %>
+    </select>
+    <select name="semester">
+        <option value="">Все семестры</option>
+        <% for (let s = 1; s <= 8; s++) { %>
+            <option value="<%= s %>" <%= String(semester) === String(s) ? 'selected' : '' %>><%= s %></option>
+        <% } %>
+    </select>
+    <button type="submit" class="btn btn-primary">Найти</button>
+    <a href="/courses" class="btn btn-secondary">Сбросить</a>
+</form>
+
+<% if (courses.length === 0) { %>
+    <div class="empty">Курсы не найдены</div>
+<% } else { %>
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr><th>Название</th><th>Кредиты</th><th>Семестр</th><th>Преподаватель</th><th>Действия</th></tr>
+        </thead>
+        <tbody>
+            <% courses.forEach(function (c) { %>
+            <tr>
+                <td><%= c.title %></td>
+                <td><%= c.credits %></td>
+                <td><%= c.semester %></td>
+                <td><% if (c.teacher) { %><a href="/teachers/<%= c.teacher.id %>"><%= c.teacher.name %></a><% } else { %>—<% } %></td>
+                <td>
+                    <div class="actions">
+                        <a href="/courses/<%= c.id %>" class="btn btn-view">Просмотр</a>
+                        <% if (currentUser && currentUser.role === 'admin') { %>
+                            <a href="/courses/<%= c.id %>/edit" class="btn btn-edit">Редактировать</a>
+                            <form method="POST" action="/courses/<%= c.id %>/delete" onsubmit="return confirm('Удалить курс?');">
+                                <button type="submit" class="btn btn-delete">Удалить</button>
+                            </form>
+                        <% } %>
+                    </div>
+                </td>
+            </tr>
+            <% }); %>
+        </tbody>
+    </table>
+</div>
+<% } %>
+<%- include('../partials/footer') %>

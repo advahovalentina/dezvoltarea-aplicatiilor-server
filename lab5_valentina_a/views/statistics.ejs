@@ -1,0 +1,39 @@
+<%- include('partials/header') %>
+<h1>Статистика</h1>
+
+<div class="stats-grid">
+    <div class="stat-box"><div class="stat-number"><%= coursesCount %></div><div class="stat-label">Курсов</div></div>
+    <div class="stat-box"><div class="stat-number"><%= teachersCount %></div><div class="stat-label">Преподавателей</div></div>
+</div>
+
+<div class="card stat-card">
+    <h2>Больше всего курсов ведёт</h2>
+    <% if (topTeachers.length) { %>
+        <p>
+            <% topTeachers.forEach(function (t, i) { %><%= i ? ', ' : '' %><a href="/teachers/<%= t.id %>"><%= t.name %></a><% }); %>
+            — <%= maxCount %>
+        </p>
+    <% } else { %><p>Нет данных</p><% } %>
+</div>
+
+<div class="stats-columns">
+    <div>
+        <h2>Курсы по семестрам</h2>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Семестр</th><th>Курсов</th></tr></thead>
+            <tbody>
+                <% semesters.forEach(function (s) { %><tr><td><%= s.semester %></td><td><%= s.count %></td></tr><% }); %>
+            </tbody>
+        </table></div>
+    </div>
+    <div>
+        <h2>Курсы по преподавателям</h2>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Преподаватель</th><th>Курсов</th></tr></thead>
+            <tbody>
+                <% teacherStats.forEach(function (t) { %><tr><td><a href="/teachers/<%= t.id %>"><%= t.name %></a></td><td><%= t.count %></td></tr><% }); %>
+            </tbody>
+        </table></div>
+    </div>
+</div>
+<%- include('partials/footer') %>
